@@ -1,0 +1,91 @@
+{{ define "main" }}
+{{ $isResearch := eq .Section "research" }}
+
+<article class="article">
+
+  <a class="back" href="{{ (cond $isResearch "/research/" "/notes/") | relURL }}">← {{ cond $isResearch "research" "notes" }}</a>
+
+  <header class="article-head">
+    {{ with .Params.cve }}<p class="article-kicker">{{ . }}</p>
+    {{ else }}{{ with .Params.severity }}<p class="article-kicker">{{ . }} severity</p>{{ end }}{{ end }}
+
+    <h1 class="article-title">{{ .Title }}</h1>
+
+    {{ with .Params.description }}<p class="article-desc">{{ . }}</p>{{ end }}
+
+    <p class="article-cat"><a href="{{ (cond $isResearch "/research/" "/notes/") | relURL }}">{{ cond $isResearch "Research" "Notes" }}</a>{{ with .Params.malware_family }}<span class="card-sep">/</span>{{ . }}{{ end }}</p>
+
+    <p class="article-meta">
+      <span>{{ .Date.Format "2 January 2006" }}</span>
+      <span>{{ math.Round (div (countwords .Content) 200.0) }} min</span>
+      {{ range .Params.tags }}<span>{{ . | lower }}</span>{{ end }}
+    </p>
+  </header>
+
+  {{/* ─── datasheet ─────────────────────────────────────── */}}
+  {{ $fields := slice
+      (dict "k" "CVE"      "v" .Params.cve)
+      (dict "k" "Vendor"   "v" .Params.vendor)
+      (dict "k" "Product"  "v" .Params.product)
+      (dict "k" "Affected" "v" .Params.affected)
+      (dict "k" "Class"    "v" .Params.class)
+      (dict "k" "Family"   "v" .Params.malware_family)
+      (dict "k" "Platform" "v" .Params.platform)
+      (dict "k" "Severity" "v" .Params.severity)
+      (dict "k" "CVSS"     "v" .Params.cvss)
+      (dict "k" "Status"   "v" .Params.status)
+      (dict "k" "SHA-256"  "v" .Params.sha256)
+      (dict "k" "MD5"      "v" .Params.md5)
+  }}
+  {{ $present := where $fields "v" "!=" nil }}
+  {{ if $present }}
+  <dl class="datasheet">
+    {{ range $present }}
+      <dt>{{ .k }}</dt><dd>{{ .v }}</dd>
+    {{ end }}
+  </dl>
+  {{ end }}
+
+  {{/* ─── MITRE ATT&CK ──────────────────────────────────── */}}
+  {{ with .Params.mitre }}
+  <p class="subhead">ATT&amp;CK</p>
+  <div class="chips">
+    {{ range . }}
+    <a class="chip" href="https://attack.mitre.org/techniques/{{ replace .id "." "/" }}/" target="_blank" rel="noopener"><b>{{ .id }}</b> {{ .name }}</a>
+    {{ end }}
+  </div>
+  {{ end }}
+
+  {{/* ─── indicators ────────────────────────────────────── */}}
+  {{ with .Params.iocs }}
+  <p class="subhead">Indicators (defanged)</p>
+  <dl class="datasheet">
+    {{ range . }}<dt>{{ .type }}</dt><dd>{{ .value }}</dd>{{ end }}
+  </dl>
+  {{ end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  <p class="qed">∎</p>
+
+  {{ if or .PrevInSection .NextInSection }}
+  <nav class="pager">
+    {{ with .PrevInSection }}
+    <a class="prev" href="{{ .RelPermalink }}">
+      <span class="pager-dir">← previous</span>
+      <span class="pager-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+    {{ with .NextInSection }}
+    <a class="next" href="{{ .RelPermalink }}">
+      <span class="pager-dir">next →</span>
+      <span class="pager-title">{{ .Title }}</span>
+    </a>
+    {{ end }}
+  </nav>
+  {{ end }}
+
+</article>
+{{ end }}

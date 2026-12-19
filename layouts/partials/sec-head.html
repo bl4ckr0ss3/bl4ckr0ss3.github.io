@@ -1,0 +1,6 @@
+<div class="sec-head">
+  <span class="sec-num">§&nbsp;{{ .num }}</span>
+  <span class="sec-title">{{ .title }}</span>
+  {{ with .more }}<a class="sec-more" href="{{ . | relURL }}">{{ $.moreText | default "all →" }}</a>{{ end }}
+  {{ with .count }}<span class="sec-more">{{ . }}</span>{{ end }}
+</div>

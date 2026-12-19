@@ -1,0 +1,143 @@
+{{ define "main" }}
+
+{{ $research := where site.RegularPages "Section" "research" }}
+{{ $notes    := where site.RegularPages "Section" "notes" }}
+
+<!-- ─── intro ─────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-banner">
+    <img src="{{ "img/ascii-anime-hero.jpg" | relURL }}" alt="Blue-haired character with cat ears">
+    <div class="hero-banner-text">
+      <p class="hero-banner-name">0xblack</p>
+      <p class="hero-role">{{ site.Params.role }}</p>
+    </div>
+  </div>
+  <div class="hero-body">
+
+  <p class="hero-bio">
+    I take software apart to find where its assumptions break. Most of that time
+    goes to native code on Windows: reversing binaries, mapping attack surface,
+    and turning &ldquo;this looks wrong&rdquo; into a reproducible bug.
+  </p>
+  <p class="hero-bio">
+    Computer engineering student. Everything here is written in public: research
+    write-ups when a finding is worth the long form, notes when it is not.
+  </p>
+
+  <dl class="facts">
+    <dt>focus</dt>
+    <dd>memory safety · binary exploitation · reverse engineering · malware analysis</dd>
+
+    <dt>tooling</dt>
+    <dd>IDA · x64dbg · WinDbg · Ghidra · Python · YARA</dd>
+
+    <dt>location</dt>
+    <dd>{{ site.Params.location }}</dd>
+
+    <dt>elsewhere</dt>
+    <dd>
+      <a href="mailto:{{ site.Params.email }}">mail</a><span class="sep">/</span><a
+         href="{{ site.Params.github }}" target="_blank" rel="me noopener">github</a><span class="sep">/</span><a
+         href="{{ site.Params.twitter }}" target="_blank" rel="me noopener">x</a><span class="sep">/</span><a
+         href="{{ site.Params.discord }}" target="_blank" rel="noopener">discord</a>
+    </dd>
+  </dl>
+  </div>
+</section>
+
+<!-- ─── research ──────────────────────────────────────────── -->
+<section class="section" id="research">
+  {{ partial "sec-head.html" (dict "num" "01" "title" "Research" "more" "/research/" "moreText" "all →") }}
+
+  {{ if $research }}
+    <ul class="cards">
+      {{ range first 5 $research }}{{ partial "entry.html" . }}{{ end }}
+    </ul>
+  {{ else }}
+    <p class="empty">nothing published yet.</p>
+  {{ end }}
+</section>
+
+<!-- ─── notes ─────────────────────────────────────────────── -->
+<section class="section" id="notes">
+  {{ partial "sec-head.html" (dict "num" "02" "title" "Notes" "more" "/notes/" "moreText" "all →") }}
+
+  {{ if $notes }}
+    <ul class="cards">
+      {{ range first 5 $notes }}{{ partial "entry.html" . }}{{ end }}
+    </ul>
+  {{ else }}
+    <p class="empty">nothing published yet.</p>
+  {{ end }}
+</section>
+
+<!-- ─── argus ─────────────────────────────────────────────── -->
+{{ $findings := partial "argus-data.html" . }}
+{{ if $findings }}
+<section class="section" id="argus">
+  {{ partial "sec-head.html" (dict "num" "03" "title" "Argus" "more" "/argus/" "moreText" (printf "%d findings →" (len $findings))) }}
+
+  <p class="entry-desc" style="margin:-0.4rem 0 1.25rem">
+    Automated triage feed. Samples pulled daily, scored without a human in the loop.
+  </p>
+
+  <table class="feed">
+    <tbody>
+      {{ range first 5 (sort $findings "date" "desc") }}
+      <tr>
+        <td class="feed-date">{{ .date }}</td>
+        <td class="feed-hash"><a href="/findings/{{ .file }}">{{ substr .sha256 0 24 }}<span class="ell">…</span></a></td>
+        <td><span class="v-{{ .verdict }}">{{ .verdict }}</span></td>
+        <td class="num">{{ .confidence }}%</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</section>
+{{ end }}
+
+<!-- ─── about ─────────────────────────────────────────────── -->
+<section class="section" id="about">
+  {{ partial "sec-head.html" (dict "num" "04" "title" "About") }}
+
+  <div class="prose-block">
+    <p>
+      I am a computer engineering student working toward vulnerability research
+      full time. That means a lot of hours in a disassembler, a lot of crashes
+      that turn out to be nothing, and occasionally one that does not.
+    </p>
+    <p>
+      My background is in malware analysis, which is where I learned to read
+      compiler output and stop trusting file formats. The interest has since
+      shifted from <em>what did this sample do</em> to <em>why did this code let
+      it</em>. Memory corruption, parser bugs, and the seams between
+      trust boundaries.
+    </p>
+    <p>
+      If you have a target worth looking at, a bug you want a second pair of eyes
+      on, or you just want to argue about heap grooming, write to
+      <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>.
+    </p>
+  </div>
+</section>
+
+<!-- ─── currently ─────────────────────────────────────────── -->
+<section class="section" id="now">
+  {{ partial "sec-head.html" (dict "num" "05" "title" "Currently") }}
+
+  <dl class="cluster">
+    <dt>reading</dt>
+    <dd>Windows kernel internals, allocator behaviour, published root-cause analyses</dd>
+
+    <dt>building</dt>
+    <dd>fuzzing harnesses and small triage tooling</dd>
+
+    <dt>practising</dt>
+    <dd>CTF reversing and pwn, one category at a time</dd>
+
+    <dt>next</dt>
+    <dd>a first CVE worth writing up properly</dd>
+  </dl>
+</section>
+
+{{ end }}

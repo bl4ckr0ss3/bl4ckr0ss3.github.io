@@ -1,0 +1,23 @@
+{{ $sev := .Params.severity }}
+{{ $sec := .Section }}
+<li class="card">
+  <a class="card-thumb" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <span class="card-thumb-sigil">{{ cond (eq $sec "research") "0x" "#!" }}</span>
+    <span class="card-thumb-label">{{ $sec }}</span>
+  </a>
+  <div class="card-body">
+    <p class="card-meta">
+      <span class="card-cat">
+        <a href="{{ (printf "/%s/" $sec) | relURL }}">{{ $sec | title }}</a>{{ with .Params.malware_family }}<span class="card-sep">/</span>{{ . }}{{ end }}{{ with .Params.cve }}<span class="card-sep">/</span>{{ . }}{{ end }}
+      </span>
+      <span class="card-tags">
+        {{ range .Params.tags }}<a href="{{ printf "/tags/%s/" (. | urlize) | relURL }}">{{ . | lower }}</a>{{ end }}
+        {{ with $sev }}<span class="sev sev-{{ . | lower }}">{{ . | lower }}</span>{{ end }}
+      </span>
+      <time class="card-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    </p>
+    <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+    {{ with .Params.description }}<p class="card-desc">{{ . }}</p>{{ end }}
+    <p class="card-foot"><a class="readmore" href="{{ .RelPermalink }}">READ MORE +</a></p>
+  </div>
+</li>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="#000000"/>
+  <!-- cat head: sharp ears, rounded jaw, sized to survive 16px -->
+  <path d="M3.8 2.2 L11.8 8.4 Q16 7.4 20.2 8.4 L28.2 2.2 L28.2 17.4 Q28.2 29.6 16 29.6 Q3.8 29.6 3.8 17.4 Z"
+        fill="#22bbff"/>
+  <!-- slit pupils, oversized on purpose -->
+  <path d="M11.5 12.2 Q13.5 15.4 11.5 21.0 Q9.5 15.4 11.5 12.2 Z" fill="#000000"/>
+  <path d="M20.5 12.2 Q22.5 15.4 20.5 21.0 Q18.5 15.4 20.5 12.2 Z" fill="#000000"/>
+</svg>

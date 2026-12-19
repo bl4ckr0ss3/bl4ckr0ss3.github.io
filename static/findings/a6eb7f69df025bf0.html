@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d12'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='%23e0a94e'/%3E%3C/svg%3E">
+<title>a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe — SUSPICIOUS — 0xblack.dev · Threat Intelligence</title>
+<meta name="description" content="a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe assessed SUSPICIOUS (95%) — malware analysis by ARGUS.">
+<link rel="canonical" href="https://0xblack.dev/findings/a6eb7f69df025bf0.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="0xblack.dev">
+<meta property="og:title" content="a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe — SUSPICIOUS">
+<meta property="og:description" content="a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe assessed SUSPICIOUS (95%) — malware analysis by ARGUS.">
+<meta property="og:url" content="https://0xblack.dev/findings/a6eb7f69df025bf0.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe — SUSPICIOUS">
+<meta name="twitter:description" content="a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe assessed SUSPICIOUS (95%) — malware analysis by ARGUS.">
+<style>
+:root{--bg:#0b0d12;--panel:#12151c;--line:#232833;--ink:#c8ccd4;--dim:#7a8394;
+--cyan:#56b6c2;--amber:#e5c07b;--rose:#e06c75;--green:#98c379;--purple:#c586c0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);
+font:15px/1.6 ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:860px;margin:0 auto;padding:32px 20px 80px}
+.top{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:26px}
+.brand{font-weight:800;letter-spacing:.5px}.brand .x{color:var(--amber)}
+.top .tag{color:var(--dim);font-size:13px;margin-left:auto}
+h1{font-size:22px;margin:0 0 4px;word-break:break-all}
+.badge{display:inline-block;padding:3px 11px;border-radius:999px;font-size:12px;font-weight:700;
+letter-spacing:.5px;vertical-align:middle}
+.meta{color:var(--dim);font-size:13px;margin:6px 0 24px}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:16px 0}
+.card h2{font-size:14px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);margin:0 0 12px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;font-size:14px}
+.kv .k{color:var(--dim)}.kv .v{word-break:break-all}
+ul.clean{list-style:none;margin:0;padding:0}ul.clean li{padding:3px 0;border-bottom:1px solid #171b23;word-break:break-all}
+ul.clean li:last-child{border:0}
+.attack{display:flex;flex-wrap:wrap;gap:8px}.attack .t{background:#181c25;border:1px solid var(--line);
+border-radius:7px;padding:4px 10px;font-size:13px}.attack .t b{color:var(--purple)}
+.pill{background:#181c25;border:1px solid var(--line);border-radius:7px;padding:3px 9px;font-size:12.5px;margin:2px;display:inline-block}
+.share{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 4px}
+.share button,.share a{font:13px inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);
+color:var(--ink);padding:6px 13px;border-radius:8px;text-decoration:none;transition:.12s}
+.share button:hover,.share a:hover{border-color:var(--cyan);color:var(--cyan)}
+.copybtn{float:right;font:12px inherit;cursor:pointer;background:var(--panel);border:1px solid var(--line);
+color:var(--ink);padding:2px 11px;border-radius:6px;text-transform:none;letter-spacing:0}
+.copybtn:hover{border-color:var(--cyan);color:var(--cyan)}
+.jsonioc{background:#0e1116;border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;
+font-family:ui-monospace,Consolas,monospace;font-size:12.5px;color:var(--green);white-space:pre;margin:0}
+.foot{color:var(--dim);font-size:12.5px;margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+td,th{text-align:left;padding:7px 10px;border-bottom:1px solid #171b23;word-break:break-all;vertical-align:top}
+th{color:var(--dim);font-weight:600}
+col.c-date{width:92px}col.c-verdict{width:118px}col.c-conf{width:58px}col.c-sha{width:150px}
+td.c-sha{color:var(--dim);font-family:ui-monospace,Consolas,monospace}
+tr:hover{background:#141821}
+@media(max-width:640px){col.c-sha{width:0}td.c-sha,th.c-sha{display:none}}
+@media(prefers-color-scheme:light){:root{--bg:#f6f7f9;--panel:#fff;--line:#e3e6ea;--ink:#1a1d23;--dim:#5b6472}}
+</style></head><body><div class="wrap">
+<div class="top"><span class="brand">0x<span class="x">black</span>.dev</span>
+<span class="tag">Malware research · ARGUS</span></div>
+<a href="index.html" style="font-size:13px">&larr; all findings</a>
+<h1 style="margin-top:12px">a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe</h1>
+<div class="meta">Published 2026-08-03 06:28 UTC · ARGUS</div>
+<div class="share">
+  <button onclick="cp(this)">🔗 Copy link</button>
+  <a href="https://twitter.com/intent/tweet?text=Malware%20finding%3A%20a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe%20%E2%80%94%20SUSPICIOUS%20%2895%25%29.%20Analysis%20by%20ARGUS.%20%23malware%20%23DFIR&amp;url=https%3A//0xblack.dev/findings/a6eb7f69df025bf0.html" target="_blank" rel="noopener">Share on X</a>
+  <a href="https://www.virustotal.com/gui/file/a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562" target="_blank" rel="noopener">VirusTotal</a>
+  <a href="https://bazaar.abuse.ch/sample/a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562" target="_blank" rel="noopener">MalwareBazaar</a>
+</div>
+<div class="card"><h2>Summary</h2><div class="kv"><div class="k">Verdict</div><div class="v"><span class="badge" style="background:#e06c7522;color:#e06c75">SUSPICIOUS</span> &nbsp; confidence <b>95%</b> (high)</div><div class="k">SHA-256</div><div class="v"><span class="mono">a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562</span></div><div class="k">Signals</div><div class="v">yara-match, child-processes</div></div></div><div class="card"><h2>Methodology</h2><p style="margin:0">The sample was executed in an isolated, instrumented Windows VM (host-only networking with emulated C2 responses) while process, file-system, registry and network activity were recorded. The verdict is derived by correlating observed runtime behaviour with static indicators. No sample binary was uploaded or redistributed.</p></div><div class="card"><h2>Child processes (1)</h2><ul class="clean"><li class="mono">C:\argus-vr-agent\quarantine\a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562_extracted\a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe</li></ul></div><div class="card"><h2>MITRE ATT&amp;CK</h2><div class="attack"><span class="t"><b>T1059</b> Command and Scripting Interpreter</span></div></div><div class="card"><h2>YARA matches</h2><span class="pill mono">AntiDebug_Checks</span></div><div class="card"><h2>Indicators of Compromise (defanged)</h2><ul class="clean"><li class="mono">74ee9a25dc26ec7d1d14cc5d6e10f15800b6c60e</li><li class="mono">9eab119e1a445bdb9276dc76d572e20b</li></ul></div><div class="card"><h2>IOCs (JSON)<button class="copybtn" onclick="cpj(this)">Copy</button></h2><pre class="jsonioc">{
+  &quot;sha256&quot;: &quot;a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562&quot;,
+  &quot;verdict&quot;: &quot;suspicious&quot;,
+  &quot;confidence&quot;: 95,
+  &quot;signals&quot;: [
+    &quot;yara-match&quot;,
+    &quot;child-processes&quot;
+  ],
+  &quot;attack&quot;: [
+    &quot;T1059&quot;
+  ],
+  &quot;children&quot;: [
+    &quot;C:\\argus-vr-agent\\quarantine\\a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562_extracted\\a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe&quot;
+  ]
+}</pre></div>
+<div class="foot">ARGUS · 0xblack.dev</div>
+<script>function cp(b){navigator.clipboard.writeText(location.href).then(function(){b.textContent='✓ copied';setTimeout(function(){b.textContent='🔗 Copy link'},1500)})}
+function cpj(b){var p=b.closest('.card').querySelector('.jsonioc');navigator.clipboard.writeText(p.textContent).then(function(){b.textContent='✓';setTimeout(function(){b.textContent='Copy'},1200)})}</script>
+</div></body></html>

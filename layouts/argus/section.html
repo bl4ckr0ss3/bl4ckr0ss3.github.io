@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{ $findings := partial "argus-data.html" . }}
+
+<div class="section" style="padding-top:1.5rem">
+  {{ partial "sec-head.html" (dict "num" "03" "title" "Argus" "count" (printf "%d findings" (len $findings))) }}
+
+  {{ with .Params.description }}<p class="entry-desc" style="margin:-0.5rem 0 1.75rem">{{ . }}</p>{{ end }}
+
+  {{ if $findings }}
+    {{/* verdict tally */}}
+    {{ $susp := len (where $findings "verdict" "suspicious") }}
+    {{ $mal  := len (where $findings "verdict" "malicious") }}
+    {{ $clean := len (where $findings "verdict" "clean") }}
+    <dl class="cluster" style="margin-bottom:2rem">
+      <dt>samples</dt><dd>{{ len $findings }}</dd>
+      <dt>verdicts</dt>
+      <dd>
+        {{ with $mal }}<span class="v-malicious">malicious {{ . }}</span> · {{ end }}
+        {{ with $susp }}<span class="v-suspicious">suspicious {{ . }}</span>{{ end }}
+        {{ with $clean }} · <span class="v-clean">clean {{ . }}</span>{{ end }}
+      </dd>
+      <dt>latest</dt><dd>{{ (index (sort $findings "date" "desc") 0).date }}</dd>
+      <dt>pipeline</dt><dd>unattended · static analysis · no manual review</dd>
+    </dl>
+
+    <table class="feed">
+      <thead>
+        <tr><th>date</th><th>sha256</th><th>verdict</th><th class="num">conf</th></tr>
+      </thead>
+      <tbody>
+        {{ range sort $findings "date" "desc" }}
+        <tr>
+          <td class="feed-date">{{ .date }}</td>
+          <td class="feed-hash"><a href="/findings/{{ .file }}">{{ substr .sha256 0 24 }}<span class="ell">…</span></a></td>
+          <td><span class="v-{{ .verdict }}">{{ .verdict }}</span></td>
+          <td class="num">{{ .confidence }}%</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+
+    <p class="feed-note">
+      Machine output, published unedited. A verdict here is a triage signal, not an
+      analysis. Anything worth a real write-up graduates to <a href="{{ "/research/" | relURL }}">research</a>.
+    </p>
+  {{ else }}
+    <p class="empty">the feed is empty.</p>
+  {{ end }}
+</div>
+{{ end }}

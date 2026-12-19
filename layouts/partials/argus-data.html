@@ -1,0 +1,14 @@
+{{- /*
+  Reads the Argus bot's own feed.json at build time so this section stays in
+  sync automatically. The bot owns static/findings/; nothing here writes to it.
+  Returns a slice (empty if the feed is missing or malformed).
+*/ -}}
+{{- $path := "static/findings/feed.json" -}}
+{{- $out := slice -}}
+{{- if os.FileExists $path -}}
+  {{- with os.ReadFile $path -}}
+    {{- $parsed := . | transform.Unmarshal -}}
+    {{- if reflect.IsSlice $parsed -}}{{- $out = $parsed -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

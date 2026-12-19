@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0xblack — design blueprint</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        ink:   { DEFAULT: '#0A0A0A', 2: '#0F0F0F', 3: '#161616', 4: '#1C1C1C' },
+        line:  { DEFAULT: '#1F1F1F', 2: '#2E2E2E', 3: '#3D3D3D' },
+        bone:  { DEFAULT: '#F5F5F5', 2: '#C9C9C9', 3: '#8A8A8A', 4: '#5A5A5A' },
+        sig:   { 300: '#7CFFB6', 400: '#35D67F', 500: '#00FF66', 700: '#0C3D24', 900: '#071A10' },
+        crit:  { DEFAULT: '#FF3B30', dim: '#4A1512' },
+        warn:  { DEFAULT: '#FFB020', dim: '#3D2A08' },
+      },
+      fontFamily: {
+        sans:  ['Inter', 'system-ui', 'sans-serif'],
+        mono:  ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+      },
+      letterSpacing: { tightest: '-0.045em', display: '-0.03em', data: '0.08em', caps: '0.16em' },
+    }
+  }
+}
+</script>
+<style>
+  body { -webkit-font-smoothing: antialiased; }
+  ::selection { background: #00FF66; color: #0A0A0A; }
+  .grid-bg {
+    background-image: linear-gradient(#1F1F1F 1px, transparent 1px), linear-gradient(90deg, #1F1F1F 1px, transparent 1px);
+    background-size: 8px 8px;
+  }
+</style>
+</head>
+<body class="bg-ink text-bone font-sans antialiased">
+
+<div class="mx-auto max-w-6xl px-6 py-16 md:px-10">
+
+  <!-- ══ header ══ -->
+  <header class="mb-20 border-b border-line pb-10">
+    <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Design blueprint · v1</p>
+    <h1 class="mt-4 text-5xl font-bold tracking-tightest md:text-6xl">0xblack</h1>
+    <p class="mt-3 max-w-xl font-mono text-sm leading-relaxed text-bone-3">
+      Neo-brutalist dark. Swiss grid. One signal colour.<br>
+      Spec for a vulnerability research publication surface.
+    </p>
+  </header>
+
+  <!-- ══ 01 palette ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">01</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Colour</h2>
+      <span class="ml-auto font-mono text-[11px] text-bone-4">monochrome + 1</span>
+    </div>
+
+    <p class="mb-8 max-w-2xl text-[15px] leading-relaxed text-bone-2">
+      The rule that keeps this from looking like every other hacker theme:
+      <strong class="text-bone">signal green is a state, not a decoration.</strong>
+      It marks liveness, focus, and severity. Nothing else. Budget it at roughly
+      3% of rendered pixels. Everything structural is monochrome.
+    </p>
+
+    <!-- surfaces -->
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Surfaces</p>
+    <div class="mb-8 grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 border border-line-2 bg-ink"></div><p class="font-mono text-xs">ink</p><p class="font-mono text-[11px] text-bone-4">#0A0A0A · page</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 border border-line-2 bg-ink-2"></div><p class="font-mono text-xs">ink-2</p><p class="font-mono text-[11px] text-bone-4">#0F0F0F · card</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 border border-line-2 bg-ink-3"></div><p class="font-mono text-xs">ink-3</p><p class="font-mono text-[11px] text-bone-4">#161616 · code</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 border border-line-2 bg-ink-4"></div><p class="font-mono text-xs">ink-4</p><p class="font-mono text-[11px] text-bone-4">#1C1C1C · hover</p></div>
+    </div>
+
+    <!-- text -->
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Text &amp; rules</p>
+    <div class="mb-8 grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-bone"></div><p class="font-mono text-xs">bone</p><p class="font-mono text-[11px] text-bone-4">#F5F5F5 · 18.2:1</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-bone-2"></div><p class="font-mono text-xs">bone-2</p><p class="font-mono text-[11px] text-bone-4">#C9C9C9 · body 11.6:1</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-bone-3"></div><p class="font-mono text-xs">bone-3</p><p class="font-mono text-[11px] text-bone-4">#8A8A8A · meta 5.3:1</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-line-2"></div><p class="font-mono text-xs">line-2</p><p class="font-mono text-[11px] text-bone-4">#2E2E2E · borders</p></div>
+    </div>
+
+    <!-- signal -->
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Signal</p>
+    <div class="grid grid-cols-2 gap-px bg-line md:grid-cols-4">
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-sig-500"></div><p class="font-mono text-xs text-sig-500">sig-500</p><p class="font-mono text-[11px] text-bone-4">#00FF66 · state only</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-sig-400"></div><p class="font-mono text-xs text-sig-400">sig-400</p><p class="font-mono text-[11px] text-bone-4">#35D67F · links 10.4:1</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-sig-700"></div><p class="font-mono text-xs">sig-700</p><p class="font-mono text-[11px] text-bone-4">#0C3D24 · wash</p></div>
+      <div class="bg-ink p-5"><div class="mb-6 h-10 w-10 bg-crit"></div><p class="font-mono text-xs text-crit">crit</p><p class="font-mono text-[11px] text-bone-4">#FF3B30 · critical only</p></div>
+    </div>
+
+    <div class="mt-8 border-l-2 border-sig-400 bg-ink-2 p-5">
+      <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Designer's note</p>
+      <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-bone-2">
+        <code class="bg-ink-3 px-1 text-sig-400">#00FF66</code> on
+        <code class="bg-ink-3 px-1">#0A0A0A</code> is 14.6:1. That is not a legibility
+        win, it is a glare problem: at paragraph length it vibrates against the
+        black and readers stop after two screens. Set body links in
+        <code class="bg-ink-3 px-1 text-sig-400">sig-400</code> (10.4:1) and reserve
+        the full-voltage green for the cursor, the live status dot, focus rings, and
+        the active severity chip. Same colour family, zero fatigue.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ 02 typography ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">02</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Typography</h2>
+      <span class="ml-auto font-mono text-[11px] text-bone-4">3 families, strict roles</span>
+    </div>
+
+    <div class="mb-10 grid gap-px bg-line md:grid-cols-3">
+      <div class="bg-ink p-6">
+        <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Display / UI</p>
+        <p class="mt-3 text-3xl font-bold tracking-display">Inter</p>
+        <p class="mt-3 font-mono text-[11px] leading-relaxed text-bone-3">
+          Headlines, nav, buttons, card titles.<br>Weights 400/500/600/700.<br>
+          Tracking goes negative as size goes up.
+        </p>
+      </div>
+      <div class="bg-ink p-6">
+        <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Data</p>
+        <p class="mt-3 font-mono text-3xl font-medium">JetBrains</p>
+        <p class="mt-3 font-mono text-[11px] leading-relaxed text-bone-3">
+          Dates, IDs, hashes, severity, code, all labels.<br>
+          Uppercase + 0.16em tracking for labels.<br>Never for paragraphs.
+        </p>
+      </div>
+      <div class="bg-ink p-6">
+        <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Long-form body</p>
+        <p class="mt-3 font-serif text-3xl">Source Serif</p>
+        <p class="mt-3 font-mono text-[11px] leading-relaxed text-bone-3">
+          Article prose only, 19px/1.65.<br>
+          The one concession to comfort in a<br>brutalist system. See note below.
+        </p>
+      </div>
+    </div>
+
+    <!-- scale -->
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Scale — 1.25 major third, 8px baseline</p>
+    <div class="divide-y divide-line border border-line">
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">display/72</span><span class="text-[4.5rem] font-bold leading-[0.95] tracking-tightest">Wreckage</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">h1/44</span><span class="text-[2.75rem] font-bold leading-[1.05] tracking-display">Heap grooming</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">h2/28</span><span class="text-[1.75rem] font-semibold tracking-display">Root cause</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">h3/20</span><span class="text-xl font-medium">Reproduction</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">body/19</span><span class="font-serif text-[19px] text-bone-2">The allocator never revalidates the length field.</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">data/13</span><span class="font-mono text-[13px] text-bone-2">0x7ffe_0000 &nbsp; ADV-2026-009</span></div>
+      <div class="flex items-baseline gap-6 p-5"><span class="w-28 shrink-0 font-mono text-[11px] text-bone-4">label/11</span><span class="font-mono text-[11px] uppercase tracking-caps text-bone-3">Target class</span></div>
+    </div>
+
+    <div class="mt-8 border-l-2 border-sig-400 bg-ink-2 p-5">
+      <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Designer's note</p>
+      <p class="mt-2 max-w-2xl text-[15px] leading-relaxed text-bone-2">
+        Inter everywhere is the default failure mode of this genre. It is superb at
+        13–20px for interface and data, and flat at 4000 words. Keep Inter for the
+        chrome and set article bodies in a serif. The contrast between a Swiss grid
+        skeleton and warm editorial prose is the whole idea: whitepaper and zine in
+        one page, which is what the brief actually asks for.
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ 03 grid ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">03</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Grid &amp; space</h2>
+    </div>
+    <div class="grid gap-px bg-line md:grid-cols-2">
+      <div class="bg-ink p-6 font-mono text-[13px] leading-loose text-bone-2">
+        <p><span class="text-bone-4">columns</span> &nbsp;12</p>
+        <p><span class="text-bone-4">gutter</span> &nbsp;&nbsp;24px</p>
+        <p><span class="text-bone-4">margin</span> &nbsp;&nbsp;clamp(20px, 5vw, 80px)</p>
+        <p><span class="text-bone-4">max</span> &nbsp;&nbsp;&nbsp;&nbsp;1280px shell / 68ch prose</p>
+        <p><span class="text-bone-4">baseline</span> 8px, sub-unit 4px</p>
+        <p><span class="text-bone-4">radius</span> &nbsp;&nbsp;0. everywhere. no exceptions.</p>
+        <p><span class="text-bone-4">shadow</span> &nbsp;&nbsp;none. depth is border + surface step.</p>
+        <p><span class="text-bone-4">border</span> &nbsp;&nbsp;1px solid line-2</p>
+      </div>
+      <div class="grid-bg bg-ink"></div>
+    </div>
+    <p class="mt-6 max-w-2xl text-[15px] leading-relaxed text-bone-2">
+      Cards sit in a <code class="bg-ink-3 px-1 text-sig-400">gap-px</code> grid over a
+      <code class="bg-ink-3 px-1">bg-line</code> parent, so the seams between them are
+      hairlines rather than gaps. That single trick is most of the brutalist read:
+      the layout looks welded, not floated.
+    </p>
+  </section>
+
+  <!-- ══ 04 advisory card ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">04</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Advisory card</h2>
+      <span class="ml-auto font-mono text-[11px] text-bone-4">hover a card</span>
+    </div>
+
+    <p class="mb-8 max-w-2xl text-[15px] leading-relaxed text-bone-2">
+      Resting state is pure metadata: date, ID, target class, severity, title.
+      On hover the description is replaced in place by an ASCII wireframe of the
+      bug, drawn from a per-post field. No thumbnails, no images, no layout shift,
+      because the preview occupies the same box the description vacates.
+    </p>
+
+    <!-- ─────────── COMPONENT ─────────── -->
+    <div class="grid gap-px bg-line md:grid-cols-2">
+
+      <!-- card: critical -->
+      <article class="group relative flex flex-col bg-ink-2 transition-colors duration-150 hover:bg-ink-4 focus-within:bg-ink-4">
+        <span aria-hidden="true" class="absolute left-0 top-0 h-full w-px bg-crit"></span>
+
+        <div class="flex items-center gap-3 border-b border-line px-6 py-3 font-mono text-[11px] tracking-data">
+          <time datetime="2026-05-22" class="text-bone-3">2026-05-22</time>
+          <span class="text-line-3">/</span>
+          <span class="text-bone-3">ADV-2026-009</span>
+          <span class="ml-auto inline-flex items-center gap-1.5 border border-crit/40 bg-crit/10 px-2 py-0.5 uppercase tracking-caps text-crit">
+            <span class="h-1 w-1 bg-crit"></span>critical
+          </span>
+        </div>
+
+        <div class="flex flex-1 flex-col px-6 py-5">
+          <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Kernel level</p>
+
+          <h3 class="mt-3 text-xl font-semibold leading-snug tracking-display">
+            <a href="#" class="outline-none after:absolute after:inset-0 focus-visible:underline focus-visible:decoration-sig-500 focus-visible:decoration-2">
+              Out-of-bounds write in the ancillary data parser
+            </a>
+          </h3>
+
+          <!-- swap region: description ↔ ascii preview -->
+          <div class="relative mt-3 min-h-[104px]">
+            <p class="text-[15px] leading-relaxed text-bone-3 transition-opacity duration-150 group-hover:opacity-0 group-focus-within:opacity-0">
+              A missing length revalidation between copy and commit lets a racing
+              thread grow the buffer after it has been measured.
+            </p>
+            <pre aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden font-mono text-[11px] leading-[1.45] text-sig-400 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+ ┌── kmalloc(0x40) ────────────┐
+ │ hdr │ len=0x20 │ data ...   │
+ └──────────┬──────────────────┘
+            │ racing thread sets len=0x200
+ ┌──────────▼──────────────────┐
+ │ hdr │ len=0x200│ data ......<span class="text-crit">██ OOB</span>
+ └─────────────────────────────┘</pre>
+          </div>
+
+          <div class="mt-auto flex items-center gap-3 border-t border-line pt-4 font-mono text-[11px] text-bone-4">
+            <span>CVE-2026-2031</span>
+            <span class="text-line-3">·</span>
+            <span>patched</span>
+            <span class="ml-auto text-sig-400 opacity-0 transition-opacity group-hover:opacity-100">read →</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- card: high -->
+      <article class="group relative flex flex-col bg-ink-2 transition-colors duration-150 hover:bg-ink-4 focus-within:bg-ink-4">
+        <span aria-hidden="true" class="absolute left-0 top-0 h-full w-px bg-warn"></span>
+
+        <div class="flex items-center gap-3 border-b border-line px-6 py-3 font-mono text-[11px] tracking-data">
+          <time datetime="2026-03-04" class="text-bone-3">2026-03-04</time>
+          <span class="text-line-3">/</span>
+          <span class="text-bone-3">ADV-2026-004</span>
+          <span class="ml-auto inline-flex items-center gap-1.5 border border-warn/40 bg-warn/10 px-2 py-0.5 uppercase tracking-caps text-warn">
+            <span class="h-1 w-1 bg-warn"></span>high
+          </span>
+        </div>
+
+        <div class="flex flex-1 flex-col px-6 py-5">
+          <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Browser engine</p>
+
+          <h3 class="mt-3 text-xl font-semibold leading-snug tracking-display">
+            <a href="#" class="outline-none after:absolute after:inset-0 focus-visible:underline focus-visible:decoration-sig-500 focus-visible:decoration-2">
+              Type confusion via detached ArrayBuffer reuse
+            </a>
+          </h3>
+
+          <div class="relative mt-3 min-h-[104px]">
+            <p class="text-[15px] leading-relaxed text-bone-3 transition-opacity duration-150 group-hover:opacity-0 group-focus-within:opacity-0">
+              The backing store pointer survives detach. A second view reads the
+              freed region as a different element type.
+            </p>
+            <pre aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden font-mono text-[11px] leading-[1.45] text-sig-400 opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-within:opacity-100">
+  ab = new ArrayBuffer(0x100)
+  v1 = new Float64Array(ab)
+  detach(ab)          <span class="text-bone-4">// store freed</span>
+  v2 = new Uint32Array(ab)
+<span class="text-crit">- v2[0] // UAF read, type confused</span>
+<span class="text-sig-500">+ CHECK(!ab-&gt;was_detached())</span></pre>
+          </div>
+
+          <div class="mt-auto flex items-center gap-3 border-t border-line pt-4 font-mono text-[11px] text-bone-4">
+            <span>CVE-2026-1188</span>
+            <span class="text-line-3">·</span>
+            <span>disclosed</span>
+            <span class="ml-auto text-sig-400 opacity-0 transition-opacity group-hover:opacity-100">read →</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <details class="mt-8 border border-line bg-ink-2">
+      <summary class="cursor-pointer px-5 py-3 font-mono text-[11px] uppercase tracking-caps text-sig-400">Markup — single card</summary>
+      <pre class="overflow-x-auto border-t border-line bg-ink-3 p-5 font-mono text-[11.5px] leading-relaxed text-bone-2">&lt;article class="group relative flex flex-col bg-ink-2 transition-colors hover:bg-ink-4 focus-within:bg-ink-4"&gt;
+  &lt;span aria-hidden="true" class="absolute left-0 top-0 h-full w-px bg-crit"&gt;&lt;/span&gt;
+
+  &lt;!-- data rail --&gt;
+  &lt;div class="flex items-center gap-3 border-b border-line px-6 py-3 font-mono text-[11px] tracking-data"&gt;
+    &lt;time datetime="2026-05-22" class="text-bone-3"&gt;2026-05-22&lt;/time&gt;
+    &lt;span class="text-line-3"&gt;/&lt;/span&gt;
+    &lt;span class="text-bone-3"&gt;ADV-2026-009&lt;/span&gt;
+    &lt;span class="ml-auto inline-flex items-center gap-1.5 border border-crit/40 bg-crit/10
+                 px-2 py-0.5 uppercase tracking-caps text-crit"&gt;
+      &lt;span class="h-1 w-1 bg-crit"&gt;&lt;/span&gt;critical
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;div class="flex flex-1 flex-col px-6 py-5"&gt;
+    &lt;p class="font-mono text-[11px] uppercase tracking-caps text-sig-400"&gt;Kernel level&lt;/p&gt;
+
+    &lt;h3 class="mt-3 text-xl font-semibold leading-snug tracking-display"&gt;
+      &lt;!-- after:inset-0 makes the whole card one hit target --&gt;
+      &lt;a href="{{ .RelPermalink }}" class="outline-none after:absolute after:inset-0
+               focus-visible:underline focus-visible:decoration-sig-500"&gt;{{ .Title }}&lt;/a&gt;
+    &lt;/h3&gt;
+
+    &lt;!-- swap region: fixed min-height, so nothing reflows on hover --&gt;
+    &lt;div class="relative mt-3 min-h-[104px]"&gt;
+      &lt;p class="text-[15px] leading-relaxed text-bone-3 transition-opacity
+                group-hover:opacity-0 group-focus-within:opacity-0"&gt;{{ .Params.description }}&lt;/p&gt;
+      &lt;pre aria-hidden="true" class="pointer-events-none absolute inset-0 overflow-hidden
+                font-mono text-[11px] leading-[1.45] text-sig-400 opacity-0 transition-opacity
+                group-hover:opacity-100 group-focus-within:opacity-100"&gt;{{ .Params.wireframe }}&lt;/pre&gt;
+    &lt;/div&gt;
+
+    &lt;div class="mt-auto flex items-center gap-3 border-t border-line pt-4 font-mono text-[11px] text-bone-4"&gt;
+      &lt;span&gt;{{ .Params.cve }}&lt;/span&gt;&lt;span class="text-line-3"&gt;·&lt;/span&gt;&lt;span&gt;{{ .Params.status }}&lt;/span&gt;
+      &lt;span class="ml-auto text-sig-400 opacity-0 transition-opacity group-hover:opacity-100"&gt;read →&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/article&gt;</pre>
+    </details>
+
+    <div class="mt-8 border-l-2 border-sig-400 bg-ink-2 p-5">
+      <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Accessibility contract</p>
+      <ul class="mt-2 max-w-2xl list-inside list-disc space-y-1 text-[15px] leading-relaxed text-bone-2">
+        <li>The ASCII preview is <code class="bg-ink-3 px-1">aria-hidden</code>. It is decoration; the description stays in the accessible tree.</li>
+        <li>Hover state mirrors to <code class="bg-ink-3 px-1">focus-within</code>, so keyboard users get the same reveal.</li>
+        <li>The swap region has a fixed <code class="bg-ink-3 px-1">min-h</code>. Cards must never resize on hover.</li>
+        <li>Wrap the opacity transitions in <code class="bg-ink-3 px-1">motion-safe:</code> for reduced-motion users.</li>
+        <li>Severity is never colour alone: the chip carries the word, the dot, and the left rail.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 05 copy ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">05</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Copy</h2>
+      <span class="ml-auto font-mono text-[11px] text-bone-4">pick one per slot</span>
+    </div>
+
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Headline</p>
+    <div class="mb-10 divide-y divide-line border border-line">
+      <p class="p-6 text-3xl font-bold tracking-display">Break down systems. Document the wreckage.</p>
+      <p class="p-6 text-3xl font-bold tracking-display">Everything holds until it doesn't.</p>
+      <p class="p-6 text-3xl font-bold tracking-display">I read the parts nobody audits.</p>
+      <p class="p-6 text-3xl font-bold tracking-display">Assumptions, and where they break.</p>
+    </div>
+
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">Sub-text</p>
+    <div class="mb-10 divide-y divide-line border border-line font-mono text-[13px] leading-relaxed text-bone-2">
+      <p class="p-6">Vulnerability research, reverse engineering, and the write-ups that follow. Native code, mostly Windows. Nothing here is theoretical.</p>
+      <p class="p-6">Memory safety and logic bugs in software that other people trust. Full reproduction detail, no vendor-approved vagueness.</p>
+      <p class="p-6">A public notebook for bug hunting. Half of it is dead ends, which is the honest ratio.</p>
+    </div>
+
+    <p class="mb-3 font-mono text-[11px] uppercase tracking-caps text-bone-4">About</p>
+    <div class="border border-line bg-ink-2 p-6">
+      <p class="max-w-2xl font-serif text-[19px] leading-relaxed text-bone-2">
+        I take software apart to find where its assumptions break. Most of that time
+        goes to native code on Windows: reversing binaries, mapping attack surface,
+        and turning &ldquo;this looks wrong&rdquo; into something that reproduces on
+        demand.
+      </p>
+      <p class="mt-4 max-w-2xl font-serif text-[19px] leading-relaxed text-bone-2">
+        I came up through malware analysis, which is where I learned to read compiler
+        output and stop trusting file formats. The question shifted from what a sample
+        did to why the code let it. Memory corruption, parser bugs, and the seams
+        between trust boundaries.
+      </p>
+      <p class="mt-4 max-w-2xl font-serif text-[19px] leading-relaxed text-bone-2">
+        Everything gets published, including the attempts that went nowhere. A finding
+        that only exists in a private note did not happen.
+      </p>
+    </div>
+
+    <div class="mt-8 border-l-2 border-sig-400 bg-ink-2 p-5">
+      <p class="font-mono text-[11px] uppercase tracking-caps text-sig-400">Tone rules</p>
+      <ul class="mt-2 max-w-2xl list-inside list-disc space-y-1 text-[15px] leading-relaxed text-bone-2">
+        <li>State the mechanism, not the adjective. &ldquo;Missing length revalidation&rdquo; beats &ldquo;critical flaw&rdquo;.</li>
+        <li>Numbers are load-bearing. Offsets, sizes, versions, dates. Never &ldquo;several&rdquo;.</li>
+        <li>Irreverence lives in structure and pacing, never in exclamation marks.</li>
+        <li>No &ldquo;solutions&rdquo;, &ldquo;empowering&rdquo;, &ldquo;cutting-edge&rdquo;, &ldquo;passionate about security&rdquo;.</li>
+        <li>Never claim a count you cannot cite. An advisory index with zero rows is more credible than a fabricated ticker.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ══ 06 build order ══ -->
+  <section class="mb-24">
+    <div class="mb-8 flex items-baseline gap-4 border-b border-line pb-3">
+      <span class="font-mono text-xs text-sig-400">06</span>
+      <h2 class="font-mono text-xs uppercase tracking-caps">Build order</h2>
+    </div>
+    <ol class="divide-y divide-line border border-line font-mono text-[13px]">
+      <li class="flex gap-5 p-5"><span class="text-sig-400">01</span><span class="text-bone-2">Palette + type tokens. <span class="text-bone-4">Ships today, changes every page.</span></span></li>
+      <li class="flex gap-5 p-5"><span class="text-sig-400">02</span><span class="text-bone-2">Advisory card + hairline grid feed. <span class="text-bone-4">The signature component.</span></span></li>
+      <li class="flex gap-5 p-5"><span class="text-sig-400">03</span><span class="text-bone-2">Reader view: sticky TOC, code embeds, disclosure timeline. <span class="text-bone-4">Where readers actually live.</span></span></li>
+      <li class="flex gap-5 p-5"><span class="text-sig-400">04</span><span class="text-bone-2">Ctrl+K filter, then J/K/ENTER/ESC. <span class="text-bone-4">Cheap once the feed is data-driven.</span></span></li>
+      <li class="flex gap-5 p-5"><span class="text-sig-400">05</span><span class="text-bone-2">Artifacts lab. <span class="text-bone-4">Hold until there are three real tools to put in it.</span></span></li>
+      <li class="flex gap-5 p-5"><span class="text-bone-4">--</span><span class="text-bone-4">Hero CVE ticker. Deferred until the count is non-zero and citable.</span></li>
+    </ol>
+  </section>
+
+  <footer class="border-t border-line pt-8 font-mono text-[11px] text-bone-4">
+    <p>0xblack.dev · design blueprint · reference document, not a shipped stylesheet</p>
+  </footer>
+
+</div>
+</body>
+</html>

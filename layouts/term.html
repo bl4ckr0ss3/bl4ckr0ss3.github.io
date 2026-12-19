@@ -1,0 +1,13 @@
+{{ define "main" }}
+<div class="section" style="padding-top:1.5rem">
+  {{ partial "sec-head.html" (dict "num" "·" "title" (printf "%s / %s" .Data.Singular .Title) "count" (printf "%d" (len .Pages))) }}
+
+  {{ if .Pages }}
+    <ul class="cards">
+      {{ range .Pages.ByDate.Reverse }}{{ partial "entry.html" . }}{{ end }}
+    </ul>
+  {{ else }}
+    <p class="empty">nothing here.</p>
+  {{ end }}
+</div>
+{{ end }}

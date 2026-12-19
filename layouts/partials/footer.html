@@ -1,0 +1,9 @@
+<footer class="foot">
+  <span>&copy; {{ now.Year }} {{ site.Params.author }} · {{ site.Params.location }}</span>
+  <span class="foot-links">
+    <a href="{{ site.Params.github }}" target="_blank" rel="me noopener">github</a>
+    <a href="{{ site.Params.twitter }}" target="_blank" rel="me noopener">x</a>
+    <a href="mailto:{{ site.Params.email }}">mail</a>
+    <a href="{{ "index.xml" | relURL }}">rss</a>
+  </span>
+</footer>

@@ -1,0 +1,7 @@
+{{- $lang := or .Type "text" -}}
+{{- $opts := dict "linenos" false "noClasses" false -}}
+{{- with .Attributes.linenos }}{{ $opts = merge $opts (dict "linenos" .) }}{{ end -}}
+<figure class="codeblock">
+  <figcaption class="codeblock-head"><span class="codeblock-lang">{{ $lang }}</span></figcaption>
+  <div class="codeblock-body">{{ transform.Highlight .Inner $lang $opts }}</div>
+</figure>

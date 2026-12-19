@@ -1,0 +1,40 @@
+baseURL = "https://0xblack.dev/"
+languageCode = "en-us"
+title = "0xblack"
+enableRobotsTXT = true
+
+[params]
+  author      = "0xblack"
+  role        = "vulnerability research & reverse engineering"
+  description = "Vulnerability research, reverse engineering, and exploit development notes."
+  handle      = "@LxlxIxlxlxL"
+  github      = "https://github.com/bl4ckr0ss3"
+  twitter     = "https://x.com/LxlxIxlxlxL"
+  discord     = "https://discord.com/users/490868409198837760"
+  email       = "0xblackrose@proton.me"
+  location    = "Turkey"
+  og_image    = "img/og-home.png"
+
+[taxonomies]
+  tag            = "tags"
+  category       = "categories"
+  malware_family = "malware_families"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allows raw HTML inside markdown
+
+[markup.highlight]
+  noClasses      = false   # emit CSS classes so themes follow light/dark
+  lineNumbers    = false
+  tabWidth       = 4
+  guessSyntax    = true
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel   = 3
+
+[outputs]
+  home = ["HTML", "RSS"]
+
+[services.rss]
+  limit = 30

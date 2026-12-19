@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="section" style="padding-top:1.5rem">
+  {{ partial "sec-head.html" (dict "num" (cond (eq .Section "research") "01" "02") "title" .Title "count" (printf "%d" (len .Pages))) }}
+
+  {{ with .Params.description }}<p class="entry-desc" style="margin:-0.5rem 0 1.75rem">{{ . }}</p>{{ end }}
+
+  {{ if .Pages }}
+    <ul class="cards">
+      {{ range .Pages.ByDate.Reverse }}{{ partial "entry.html" . }}{{ end }}
+    </ul>
+  {{ else }}
+    <p class="empty">nothing published yet.</p>
+  {{ end }}
+</div>
+{{ end }}

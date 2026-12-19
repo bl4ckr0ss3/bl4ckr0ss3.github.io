@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="section" style="padding-top:1.5rem">
+  {{ partial "sec-head.html" (dict "num" "·" "title" .Title "count" (printf "%d" (len .Data.Terms))) }}
+
+  {{ if .Data.Terms }}
+    <div class="chips">
+      {{ range .Data.Terms.Alphabetical }}
+      <a class="chip" href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }} <b>{{ .Count }}</b></a>
+      {{ end }}
+    </div>
+  {{ else }}
+    <p class="empty">nothing here.</p>
+  {{ end }}
+</div>
+{{ end }}

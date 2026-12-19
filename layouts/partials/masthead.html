@@ -1,0 +1,14 @@
+{{ $p := .RelPermalink }}
+<aside class="rail">
+  <a class="rail-brand" href="{{ "/" | relURL }}"><span class="sigil">$</span> 0xblack</a>
+  <nav aria-label="Site">
+    <ul class="rail-nav">
+      <li><a href="{{ "/" | relURL }}" {{ if .IsHome }}class="on" aria-current="page"{{ end }}>Home</a></li>
+      <li><a href="{{ "/research/" | relURL }}" {{ if hasPrefix $p "/research" }}class="on" aria-current="page"{{ end }}>Research</a></li>
+      <li><a href="{{ "/notes/" | relURL }}" {{ if hasPrefix $p "/notes" }}class="on" aria-current="page"{{ end }}>Notes</a></li>
+      <li><a href="{{ "/argus/" | relURL }}" {{ if hasPrefix $p "/argus" }}class="on" aria-current="page"{{ end }}>Argus</a></li>
+      <li><a href="{{ "/#about" | relURL }}">About</a></li>
+      <li><a href="{{ .Site.Params.github }}" rel="me noopener" target="_blank">GitHub</a></li>
+    </ul>
+  </nav>
+</aside>

@@ -1,0 +1,761 @@
+[
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:29 UTC",
+    "sample": "000f85d150af662ada1c4e9208c783ccaaf7283134bce5ff99723d07b3deb90c.exe",
+    "sha256": "000f85d150af662ada1c4e9208c783ccaaf7283134bce5ff99723d07b3deb90c",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "000f85d150af662a.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:29 UTC",
+    "sample": "022a8f905615a6a98f5a9d8ea96e2a0d08b79512dd75c574699af0db9a731150.exe",
+    "sha256": "022a8f905615a6a98f5a9d8ea96e2a0d08b79512dd75c574699af0db9a731150",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "022a8f905615a6a9.html",
+    "family": "RemcosRAT",
+    "signals": [
+      "yara-match",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:29 UTC",
+    "sample": "0a50174b6ef5b50a5d26fd07855446697d6d8145d5162a8df3de50c6e54aaad9.exe",
+    "sha256": "0a50174b6ef5b50a5d26fd07855446697d6d8145d5162a8df3de50c6e54aaad9",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "0a50174b6ef5b50a.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "0cc87edf5dd17fe02cb5fa8925087374dde0f3a2de206f726f2c98d2f193f6c3.exe",
+    "sha256": "0cc87edf5dd17fe02cb5fa8925087374dde0f3a2de206f726f2c98d2f193f6c3",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "0cc87edf5dd17fe0.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "0ce366b7463e6b3c9d389d1c799c9b64219e71112f13568e5e16efbfbebf9da9.exe",
+    "sha256": "0ce366b7463e6b3c9d389d1c799c9b64219e71112f13568e5e16efbfbebf9da9",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "0ce366b7463e6b3c.html",
+    "family": "SalatStealer",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "0dc69e491c783527c6465e25b8b33447391ae9d7ace6e4c1c20db8047aa1918a.exe",
+    "sha256": "0dc69e491c783527c6465e25b8b33447391ae9d7ace6e4c1c20db8047aa1918a",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "0dc69e491c783527.html",
+    "family": "Loki",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "1052cd8feba9809abbd2cc008e37420a6b287c423b4df5b0a1385a1ce34fcb11.exe",
+    "sha256": "1052cd8feba9809abbd2cc008e37420a6b287c423b4df5b0a1385a1ce34fcb11",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "1052cd8feba9809a.html",
+    "family": "Loki",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "191ee35d59e9a5931693a774419205bd3055408f449328a4d129ea2a4e61c19c.exe",
+    "sha256": "191ee35d59e9a5931693a774419205bd3055408f449328a4d129ea2a4e61c19c",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "191ee35d59e9a593.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "1941cbf3b6e705550f373990b5702220b2c1db0dceaf252ded42cdaff295c54f.exe",
+    "sha256": "1941cbf3b6e705550f373990b5702220b2c1db0dceaf252ded42cdaff295c54f",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "1941cbf3b6e70555.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "1c067af5665a62e9251484c94bd2e2cbc734f97cf1c7243f62199abfabf43d19.exe",
+    "sha256": "1c067af5665a62e9251484c94bd2e2cbc734f97cf1c7243f62199abfabf43d19",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "1c067af5665a62e9.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "21450a32efcb56844cf4b6ef588bcfb995a4f7614bbe7c4115e698998889e61e.exe",
+    "sha256": "21450a32efcb56844cf4b6ef588bcfb995a4f7614bbe7c4115e698998889e61e",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "21450a32efcb5684.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "26d90f32df1cd821e0995026c4528b22ffacb0e6c6acfb07eec0fcb3eb7a03ac.exe",
+    "sha256": "26d90f32df1cd821e0995026c4528b22ffacb0e6c6acfb07eec0fcb3eb7a03ac",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "26d90f32df1cd821.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "2945c9a7bdcd541372a883eed3a1e045ff39078c5bfec708aee3e5e1b5b80311.exe",
+    "sha256": "2945c9a7bdcd541372a883eed3a1e045ff39078c5bfec708aee3e5e1b5b80311",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "2945c9a7bdcd5413.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "31a762fdce1008e635a5e6486d7bc50b4bce671c9232006216e70cd8f2a4a7fb.exe",
+    "sha256": "31a762fdce1008e635a5e6486d7bc50b4bce671c9232006216e70cd8f2a4a7fb",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "31a762fdce1008e6.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "31b81ea20ff83ca54ec0d7091722edf40cb2066170e1e7208b0cdb30a4a11d3c.exe",
+    "sha256": "31b81ea20ff83ca54ec0d7091722edf40cb2066170e1e7208b0cdb30a4a11d3c",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "31b81ea20ff83ca5.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "network",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "370e4d4ffbed3835c515ba94454b3d3002a007bfc7e11eb275081209878146cd.exe",
+    "sha256": "370e4d4ffbed3835c515ba94454b3d3002a007bfc7e11eb275081209878146cd",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "370e4d4ffbed3835.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "3dd18766ce04fb157b0323e5302cfc09257f0856d6eb8e6452392c6adbd17cd4.exe",
+    "sha256": "3dd18766ce04fb157b0323e5302cfc09257f0856d6eb8e6452392c6adbd17cd4",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "3dd18766ce04fb15.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "3f3ac0a31d28e9bbc85df54dd4300c9b15bf255b192fab15d94505ea1e528b02.exe",
+    "sha256": "3f3ac0a31d28e9bbc85df54dd4300c9b15bf255b192fab15d94505ea1e528b02",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "3f3ac0a31d28e9bb.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "43e782d8c5b308ecc64aa65004d0165ff2ef3a0be3c659a2a02e1a4b5777094a.exe",
+    "sha256": "43e782d8c5b308ecc64aa65004d0165ff2ef3a0be3c659a2a02e1a4b5777094a",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "43e782d8c5b308ec.html",
+    "family": "AgentTesla",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "45b6fbd68cb8c8991460337e5782c41f77ff0ebf84f7eebc36b1601e4de425de.exe",
+    "sha256": "45b6fbd68cb8c8991460337e5782c41f77ff0ebf84f7eebc36b1601e4de425de",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "45b6fbd68cb8c899.html",
+    "family": "RemcosRAT",
+    "signals": [
+      "yara-match",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "46038f8f6f10cbee2ea6654ab97a7664365087b7b86bb3ee783ae0428a411eb4.exe",
+    "sha256": "46038f8f6f10cbee2ea6654ab97a7664365087b7b86bb3ee783ae0428a411eb4",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "46038f8f6f10cbee.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "476cc1fe35e33d4d85763d170a06b654fa4c8994bc64b9ccaebe98c51abacbae.exe",
+    "sha256": "476cc1fe35e33d4d85763d170a06b654fa4c8994bc64b9ccaebe98c51abacbae",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "476cc1fe35e33d4d.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "yara-match",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "478a9a9ebc5993baaa14c360bd1f3a8269b92571abe6613de1f457dd448c76fa.exe",
+    "sha256": "478a9a9ebc5993baaa14c360bd1f3a8269b92571abe6613de1f457dd448c76fa",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "478a9a9ebc5993ba.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "50acfb7810e0efc90ae24b1c10dda449a253b0583372ccaec0845e8193b7c8db.exe",
+    "sha256": "50acfb7810e0efc90ae24b1c10dda449a253b0583372ccaec0845e8193b7c8db",
+    "verdict": "suspicious",
+    "confidence": 65,
+    "file": "50acfb7810e0efc9.html",
+    "family": "unknown",
+    "signals": [
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "53500d036d4c789301fe793b5c01a392e6bcabd6448af7d1364e419eb3a91201.exe",
+    "sha256": "53500d036d4c789301fe793b5c01a392e6bcabd6448af7d1364e419eb3a91201",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "53500d036d4c7893.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "58928c973bd77cabdf6bca123c77f7915c3f335f42e364893c2673d954d22d93.exe",
+    "sha256": "58928c973bd77cabdf6bca123c77f7915c3f335f42e364893c2673d954d22d93",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "58928c973bd77cab.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "EFT-Remittance for Overdue Invoice.exe",
+    "sha256": "62c6436c72f6e31fe3598b4e79600f6262a5fcce63fe6a780e6644669f2b5e63",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "62c6436c72f6e31f.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match",
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "Product specification.exe",
+    "sha256": "651d356971d645a45e69342612a4cbf9017f4505ec7cf3716636209022095f33",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "651d356971d645a4.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "72e3fb64a103033837ee52ff73f5c00b2a8536b363431cd1308e7ce00f26908a.exe",
+    "sha256": "72e3fb64a103033837ee52ff73f5c00b2a8536b363431cd1308e7ce00f26908a",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "72e3fb64a1030338.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "739929896c3af40e66be5d76b499066b72bb5cd19c34e6e0b220e01d1216266f.exe",
+    "sha256": "739929896c3af40e66be5d76b499066b72bb5cd19c34e6e0b220e01d1216266f",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "739929896c3af40e.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "yara-match",
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "7b2a28e5ecbdeb4e608026e8c548ef5f50e4aad5da5ae7bfcc5e9ee05e91e80a.exe",
+    "sha256": "7b2a28e5ecbdeb4e608026e8c548ef5f50e4aad5da5ae7bfcc5e9ee05e91e80a",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "7b2a28e5ecbdeb4e.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "7fb8b06a9ac3c0c6b475948d1b981586cea76a2fc53f57c54163352fd90f0c63.exe",
+    "sha256": "7fb8b06a9ac3c0c6b475948d1b981586cea76a2fc53f57c54163352fd90f0c63",
+    "verdict": "suspicious",
+    "confidence": 85,
+    "file": "7fb8b06a9ac3c0c6.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "7fc964fe47e08d13c158f808d0d68f3f2b9341dfb1ba6fb2a48690fe27e22682.exe",
+    "sha256": "7fc964fe47e08d13c158f808d0d68f3f2b9341dfb1ba6fb2a48690fe27e22682",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "7fc964fe47e08d13.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "85a229fa75bcf5ef41066bb0618ade943cba3b72c377fee22bc2ff94dfaf4160.exe",
+    "sha256": "85a229fa75bcf5ef41066bb0618ade943cba3b72c377fee22bc2ff94dfaf4160",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "85a229fa75bcf5ef.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "870e41eb597ca0cfa7bf5dc29166e4383aa9f4e973912364e13735a94fce8a44.exe",
+    "sha256": "870e41eb597ca0cfa7bf5dc29166e4383aa9f4e973912364e13735a94fce8a44",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "870e41eb597ca0cf.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "yara-match",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "8b052861fba7933b8963bc3fc428dd51b549f07c985fda693afe5ea2ac39cf3b.exe",
+    "sha256": "8b052861fba7933b8963bc3fc428dd51b549f07c985fda693afe5ea2ac39cf3b",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "8b052861fba7933b.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "8fe83c4ceebaf00bfa977ff415dc067c962f7159c75431a0849d4342e505573c.exe",
+    "sha256": "8fe83c4ceebaf00bfa977ff415dc067c962f7159c75431a0849d4342e505573c",
+    "verdict": "suspicious",
+    "confidence": 65,
+    "file": "8fe83c4ceebaf00b.html",
+    "family": "unknown",
+    "signals": [
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "93a180ec5678568b9d071861338cc3572ac8c95cba3f7887ab597565c722602f.vbs",
+    "sha256": "93a180ec5678568b9d071861338cc3572ac8c95cba3f7887ab597565c722602f",
+    "verdict": "suspicious",
+    "confidence": 75,
+    "file": "93a180ec5678568b.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "executable-drop"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "93b27c20a350438c5a232a5fcc9801d39047b03e1b9149d5c0655d8b8cd6d7af.exe",
+    "sha256": "93b27c20a350438c5a232a5fcc9801d39047b03e1b9149d5c0655d8b8cd6d7af",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "93b27c20a350438c.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "24099762P2024091901KYRQA.exe",
+    "sha256": "941a189bd84102c13255835bb2f4df77d9cb126be4e54faa179b9de469375fbe",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "941a189bd84102c1.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "9829594064f43ab1c956b329d897a1fab676742ea84f4da7673fde6cf0dc69c6.exe",
+    "sha256": "9829594064f43ab1c956b329d897a1fab676742ea84f4da7673fde6cf0dc69c6",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "9829594064f43ab1.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "9c9dcacd3a247c7860113f842cf920b8cfa205431c5f1e40747c774ba13069d7.js",
+    "sha256": "9c9dcacd3a247c7860113f842cf920b8cfa205431c5f1e40747c774ba13069d7",
+    "verdict": "suspicious",
+    "confidence": 75,
+    "file": "9c9dcacd3a247c78.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562.exe",
+    "sha256": "a6eb7f69df025bf0229d9d3a9754cf687e8165978fd2fcf3accd30c6afa67562",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "a6eb7f69df025bf0.html",
+    "family": "unknown",
+    "signals": [
+      "yara-match",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "b59653f1e2b8dae784ca4211199d2887ea676d27e7af9d057a625cf9281c17e0.exe",
+    "sha256": "b59653f1e2b8dae784ca4211199d2887ea676d27e7af9d057a625cf9281c17e0",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "b59653f1e2b8dae7.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "c93919b24e82d7c32d8e9f2fa7fc5e3138d21a6360752cc79c7f3f0543ced50d.exe",
+    "sha256": "c93919b24e82d7c32d8e9f2fa7fc5e3138d21a6360752cc79c7f3f0543ced50d",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "c93919b24e82d7c3.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "Comprobante de pago - Banco BBVA-344556566.exe",
+    "sha256": "c95048957b30f2101720abdcff23a17c52ad35241dcda2fcafab3376015ee882",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "c95048957b30f210.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "dbf163684ecb8d335c8fda0b4713bf0df671be8da76e199de48a132a63f33727.exe",
+    "sha256": "dbf163684ecb8d335c8fda0b4713bf0df671be8da76e199de48a132a63f33727",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "dbf163684ecb8d33.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "yara-match",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "dc42da3571e4f907f456b2edb0b0ce4b22a66adc2f2c4d006b0c40ccdf69df77.exe",
+    "sha256": "dc42da3571e4f907f456b2edb0b0ce4b22a66adc2f2c4d006b0c40ccdf69df77",
+    "verdict": "suspicious",
+    "confidence": 80,
+    "file": "dc42da3571e4f907.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "dea0649857c76ceabba2ac3ecb1aa5960e92f1a5ef80b385a75903aa7edd2c3d.exe",
+    "sha256": "dea0649857c76ceabba2ac3ecb1aa5960e92f1a5ef80b385a75903aa7edd2c3d",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "dea0649857c76cea.html",
+    "family": "AsyncRAT",
+    "signals": [
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "e962a6eece99739ab2b13ae26f07ffed79884cea267f5170029e471e0bf9579a.js",
+    "sha256": "e962a6eece99739ab2b13ae26f07ffed79884cea267f5170029e471e0bf9579a",
+    "verdict": "suspicious",
+    "confidence": 75,
+    "file": "e962a6eece99739a.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "e9d45ec597fd2f9ac69d259f8f03c4646cf34b59ab07fe2aaf942174d727a8fd.exe",
+    "sha256": "e9d45ec597fd2f9ac69d259f8f03c4646cf34b59ab07fe2aaf942174d727a8fd",
+    "verdict": "suspicious",
+    "confidence": 90,
+    "file": "e9d45ec597fd2f9a.html",
+    "family": "AgentTesla",
+    "signals": [
+      "executable-drop",
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "ede9c431d764668322e68d0ed9277e3d2aacc4904fca4f3a09f11d8662d3365a.exe",
+    "sha256": "ede9c431d764668322e68d0ed9277e3d2aacc4904fca4f3a09f11d8662d3365a",
+    "verdict": "suspicious",
+    "confidence": 60,
+    "file": "ede9c431d7646683.html",
+    "family": "unknown",
+    "signals": [
+      "child-processes"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "ef436a36b3b42525f06b3839d5e3f50f6ff217549c8f25d88dfe6f24385ed161.js",
+    "sha256": "ef436a36b3b42525f06b3839d5e3f50f6ff217549c8f25d88dfe6f24385ed161",
+    "verdict": "suspicious",
+    "confidence": 75,
+    "file": "ef436a36b3b42525.html",
+    "family": "unknown",
+    "signals": [
+      "executable-drop"
+    ]
+  },
+  {
+    "date": "2026-08-03",
+    "generated": "2026-08-03 06:28 UTC",
+    "sample": "f690fc36d2e6c795b0310cb9af23c0283a8c1ab39322ea8bb6e4f69290c2f14a.exe",
+    "sha256": "f690fc36d2e6c795b0310cb9af23c0283a8c1ab39322ea8bb6e4f69290c2f14a",
+    "verdict": "suspicious",
+    "confidence": 95,
+    "file": "f690fc36d2e6c795.html",
+    "family": "RedLineStealer",
+    "signals": [
+      "yara-match",
+      "executable-drop",
+      "child-processes",
+      "packed"
+    ]
+  }
+]

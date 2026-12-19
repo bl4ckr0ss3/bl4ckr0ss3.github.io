@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.LanguageCode | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  {{- $title := cond .IsHome (printf "%s · %s" .Site.Params.author .Site.Params.role) (printf "%s · %s" .Title .Site.Title) }}
+  {{- $desc  := cond .IsHome .Site.Params.description (or .Params.description (.Summary | plainify | truncate 160)) }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $desc }}">
+  <meta name="author" content="{{ .Site.Params.author }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+
+  <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{- $ogimg := .Params.og_image }}
+  {{- if and .IsHome (not $ogimg) }}{{ $ogimg = .Site.Params.og_image }}{{ end }}
+  {{- with $ogimg }}
+  {{- $img := . | absURL }}
+  <meta property="og:image" content="{{ $img }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ $img }}">
+  {{- else }}
+  <meta name="twitter:card" content="summary">
+  {{- end }}
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+
+  <link rel="alternate" type="application/rss+xml" title="{{ .Site.Title }}" href="{{ "index.xml" | relURL }}">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="icon" href="{{ "favicon-32.png" | relURL }}" sizes="32x32" type="image/png">
+  <link rel="shortcut icon" href="{{ "favicon-32.png" | relURL }}">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <meta name="theme-color" content="#0b0c0e">
+</head>
+<body>
+
+<div class="shell">
+  {{ partial "masthead.html" . }}
+
+  <main class="center">
+    {{ block "main" . }}{{ end }}
+    {{ partial "footer.html" . }}
+  </main>
+
+  {{ partial "sidebar.html" . }}
+</div>
+
+</body>
+</html>

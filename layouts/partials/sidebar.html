@@ -1,0 +1,47 @@
+{{ $research := where site.RegularPages "Section" "research" }}
+{{ $notes    := where site.RegularPages "Section" "notes" }}
+{{ $findings := partial "argus-data.html" . }}
+{{ $tags     := site.Taxonomies.tags }}
+
+<aside class="side">
+  <div class="profile">
+    <a class="avatar" href="{{ "/" | relURL }}" aria-label="0xblack home">
+      <img src="{{ "img/avatar.jpg" | relURL }}" alt="0xblack profile picture" width="160" height="160" loading="lazy">
+    </a>
+    <p class="profile-name">0xblack</p>
+    <p class="profile-role">{{ site.Params.role }}</p>
+    <p class="profile-links">
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+      <a href="{{ site.Params.github }}" target="_blank" rel="me noopener">GitHub</a>
+      <a href="{{ site.Params.twitter }}" target="_blank" rel="me noopener">X</a>
+      <a href="mailto:{{ site.Params.email }}">Mail</a>
+    </p>
+  </div>
+
+  {{ if and .IsPage .TableOfContents }}
+  <nav class="side-box toc" aria-label="Table of contents">
+    <p class="side-title">Contents</p>
+    {{ .TableOfContents }}
+  </nav>
+  {{ end }}
+
+  <div class="side-box stats">
+    <p class="side-title">Archives</p>
+    <p class="stats-total">{{ len site.RegularPages }}</p>
+    <ul class="stats-list">
+      <li><a href="{{ "/research/" | relURL }}">Research</a> <b>{{ len $research }}</b></li>
+      <li><a href="{{ "/notes/" | relURL }}">Notes</a> <b>{{ len $notes }}</b></li>
+      {{ with $findings }}<li><a href="{{ "/argus/" | relURL }}">Argus findings</a> <b>{{ len . }}</b></li>{{ end }}
+      <li><a href="{{ "/tags/" | relURL }}">Tags</a> <b>{{ len $tags }}</b></li>
+    </ul>
+  </div>
+
+  {{ if $tags }}
+  <div class="side-box">
+    <p class="side-title">Tags</p>
+    <div class="side-tags">
+      {{ range $tags.ByCount }}<a href="{{ .Page.RelPermalink }}">{{ .Page.Title | lower }}<sup>{{ .Count }}</sup></a>{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</aside>
